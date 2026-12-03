@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ávora — Cuidado sob medida, conduzido com precisão</title>
+  <meta name="description" content="Farmácia de manipulação Ávora. Envie sua receita, receba a análise farmacêutica e acompanhe seu pedido até a entrega.">
+  <link rel="preload" href="assets/fonts/Urca-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/StevieSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=30">
+</head>
+<body>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <script src="js/catalog.js?v=30"></script>
+  <script src="js/layout.js?v=30"></script>
+
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-roledescription="carrossel" aria-label="Destaques Ávora" data-hero data-theme="dark">
+
+      <div class="hero__slides">
+        <div class="hero__slide is-active" data-slide data-theme="dark" style="--pos-m: 50% 50%">
+          <video src="assets/video/hero-1.mp4" poster="assets/video/hero-1-poster.jpg" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+        </div>
+        <div class="hero__slide" data-slide data-theme="light" style="--pos-m: 50% 50%">
+          <video src="assets/video/hero-2.mp4" poster="assets/video/hero-2-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+        <div class="hero__slide" data-slide data-theme="dark" style="--pos-m: 68% 50%">
+          <video src="assets/video/hero-3.mp4" poster="assets/video/hero-3-poster.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+      </div>
+
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <div class="hero__titles" aria-live="polite">
+          <h1 class="hero__title is-active" data-title>Você entrega a receita. O resto é com a gente.</h1>
+          <h2 class="hero__title" data-title aria-hidden="true">Feita para uma pessoa, não para uma prateleira.</h2>
+          <h2 class="hero__title" data-title aria-hidden="true">Cuidado sob medida, conduzido com precisão.</h2>
+        </div>
+
+        <div class="hero__aside">
+          <div class="hero__descs">
+            <p class="hero__desc is-active" data-desc>Envie pelo site ou WhatsApp. A gente confere, prepara e entrega.</p>
+            <p class="hero__desc" data-desc aria-hidden="true">Cada fórmula leva o seu nome e passa por conferência farmacêutica.</p>
+            <p class="hero__desc" data-desc aria-hidden="true">Atenção a cada detalhe e acompanhamento em todas as etapas.</p>
+          </div>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#contato">
+              Falar com a Ávora
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#como-funciona">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Destaque anterior" data-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+      </button>
+      <button class="hero__arrow hero__arrow--next" type="button" aria-label="Próximo destaque" data-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+      </button>
+
+      <div class="hero__dots" role="tablist" aria-label="Escolher destaque" data-dots>
+        <button class="hero__dot is-active" role="tab" aria-label="Destaque 1 de 3" aria-selected="true"></button>
+        <button class="hero__dot" role="tab" aria-label="Destaque 2 de 3" aria-selected="false"></button>
+        <button class="hero__dot" role="tab" aria-label="Destaque 3 de 3" aria-selected="false"></button>
+      </div>
+    </section>
+
+    <!-- ============ CARROSSEL DE PRODUTOS ============ -->
+    <section class="strip" aria-label="Produtos Ávora" data-strip>
+      <div class="strip__viewport" data-strip-track></div>
+    </section>
+
+    <!-- ============ TODOS OS PRODUTOS ============ -->
+    <section class="shop container" id="produtos" aria-labelledby="shop-title">
+      <div class="shop__head">
+        <h2 class="sec-title sec-title--lg" id="shop-title">Todos os produtos.</h2>
+        <p class="sec-desc">Fórmulas preparadas sob medida, com o seu nome no rótulo e conferência farmacêutica em cada pedido.</p>
+      </div>
+      <div class="shop__grid" data-shop-grid></div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="faq__content">
+        <h2 class="sec-title sec-title--lg" id="faq-title">Dúvidas, respondidas com clareza.</h2>
+        <div class="faq__list" data-faq>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como funciona a manipulação de uma receita?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Você envia o documento, a equipe farmacêutica analisa as informações e prepara o orçamento. O preparo começa somente após as validações e a sua aprovação.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como posso enviar minha receita?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Pelo formulário seguro do site ou pelo WhatsApp. Envie o documento completo, legível e sem cortes.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Posso comprar qualquer produto pelo site?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Alguns produtos permitem compra direta. Itens sob prescrição dependem da apresentação e da avaliação da receita.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Quanto tempo leva para ficar pronto?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>O prazo depende da fórmula, da disponibilidade dos insumos e da entrega. A previsão é informada junto ao orçamento.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como acompanho o pedido?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Acesse Minha conta ou use o link enviado no canal de contato que você escolheu.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Consigo falar com um farmacêutico?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Sim. Use o canal de atendimento durante o horário de funcionamento informado no site.</p></div></div>
+          </div>
+        </div>
+        <div class="faq__foot">
+          <p>Ainda ficou alguma dúvida? A nossa equipe responde.</p>
+          <a class="btn-pair" href="#contato">
+            <span class="btn btn--primary">Falar com a Ávora</span>
+            <span class="btn-pair__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <figure class="faq__media">
+        <img src="assets/img/mulher-pote.jpg" alt="Mulher sorrindo segurando um pote de cápsulas Ávora junto ao rosto" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ============ LAST CTA ============ -->
+    <section class="lastcta" id="comece" aria-labelledby="lastcta-title">
+      <img class="lastcta__bg" src="assets/img/hero-2.jpg" alt="" loading="lazy">
+      <div class="lastcta__content">
+        <h2 class="lastcta__title" id="lastcta-title">Seu cuidado pode começar agora.</h2>
+        <p class="lastcta__desc">Envie sua receita ou explore os produtos Ávora. A gente acompanha cada etapa.</p>
+        <form class="lastcta__form" data-newsletter>
+          <label class="sr-only" for="cta-email">Seu melhor e-mail</label>
+          <input id="cta-email" type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
+          <button class="btn btn--primary" type="submit">Quero receber</button>
+          <p class="lastcta__note" data-news-note>Receba conteúdos e novidades da Ávora. Você pode cancelar quando quiser.</p>
+        </form>
+        <a class="lastcta__alt" href="#receita">Já tem uma receita? Envie agora <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="lastcta__footer" data-footer-slot></div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js?v=30" defer></script>
+  <script src="js/home.js?v=30" defer></script>
+</body>
+</html>

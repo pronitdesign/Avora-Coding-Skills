@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto — Ávora</title>
+  <meta name="description" content="Fórmula personalizada Ávora, preparada sob medida e conferida pela equipe farmacêutica.">
+  <link rel="preload" href="assets/fonts/Urca-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/StevieSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=30">
+</head>
+<body class="page-pdp">
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <script src="js/catalog.js?v=30"></script>
+  <script src="js/layout.js?v=30"></script>
+
+  <main id="conteudo" class="pd" data-pdp>
+
+    <!-- ============ TOPO: galeria + compra ============ -->
+    <section class="pd__top container">
+      <div class="pd__gallery" data-gallery></div>
+
+      <aside class="pd__buy">
+        <nav class="crumbs" aria-label="Você está em">
+          <a href="index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#produtos" data-crumb-line>Produtos</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-crumb-name></span>
+        </nav>
+
+        <p class="pd__eyebrow" data-eyebrow></p>
+        <h1 class="pd__title"><span data-name></span> <span class="pd__title-sub" data-sub></span></h1>
+
+        <div class="pd__price-row">
+          <p class="pd__price" data-price></p>
+          <p class="pd__install" data-install></p>
+        </div>
+
+        <p class="pd__note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
+          Preparado sob medida e conferido pela equipe farmacêutica
+        </p>
+
+        <div class="pd__group">
+          <p class="pd__label">Apresentação <span data-variant-label></span></p>
+          <div class="pd__sizes" role="radiogroup" aria-label="Apresentação" data-variants></div>
+        </div>
+
+        <div class="pd__actions">
+          <div class="stepper stepper--pill" role="group" aria-label="Quantidade">
+            <button type="button" data-qty="-1" aria-label="Diminuir quantidade"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8"/></svg></button>
+            <output data-qty-out aria-live="polite">1</output>
+            <button type="button" data-qty="1" aria-label="Aumentar quantidade"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></button>
+          </div>
+          <button class="btn btn--primary pd__add" type="button" data-add>Adicionar à sacola</button>
+        </div>
+        <button class="btn btn--dark pd__buynow" type="button" data-buy>
+          Comprar agora
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+        </button>
+
+        <a class="pd__promise" href="index.html#faq">Como funciona a manipulação</a>
+
+        <p class="pd__desc" data-about></p>
+
+        <div class="pd__acc" data-acc></div>
+      </aside>
+    </section>
+
+    <!-- ============ EDITORIAL: vende o produto ============ -->
+    <section class="ed container" aria-labelledby="ed-title">
+      <header class="ed__head">
+        <h2 class="ed__title" id="ed-title"><span data-ed-1></span><span class="ed__title-2">sob medida.</span></h2>
+        <div class="ed__intro">
+          <p data-ed-text></p>
+          <a href="index.html#comece">Conheça a Ávora</a>
+        </div>
+      </header>
+
+      <div class="ed__grid">
+        <div class="ed__col ed__col--left">
+          <a class="ed__product" data-ed-product></a>
+          <div class="ed__more">
+            <h3>Encontre mais na Ávora</h3>
+            <ul data-ed-more></ul>
+          </div>
+        </div>
+        <figure class="ed__big">
+          <img data-ed-big alt="" loading="lazy">
+          <figcaption data-ed-big-cap></figcaption>
+        </figure>
+
+        <figure class="ed__wide">
+          <img data-ed-wide alt="" loading="lazy">
+          <figcaption data-ed-wide-cap></figcaption>
+        </figure>
+        <div class="ed__col ed__col--right">
+          <a class="ed__product ed__product--sm" data-ed-product-2></a>
+          <figure class="ed__tall">
+            <img data-ed-tall alt="" loading="lazy">
+          </figure>
+        </div>
+      </div>
+
+      <div class="ed__band">
+        <p class="ed__band-title">Da receita <span aria-hidden="true">—</span> à sua porta</p>
+        <ol class="ed__steps">
+          <li><b>01</b><span>Envie sua receita</span><small>Pelo site ou pelo WhatsApp.</small></li>
+          <li><b>02</b><span>Receba a análise</span><small>A equipe farmacêutica confere e orça.</small></li>
+          <li><b>03</b><span>Aprove e acompanhe</span><small>Você acompanha o preparo e a entrega.</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ RELACIONADOS ============ -->
+    <section class="related container" aria-labelledby="related-title">
+      <div class="related__head">
+        <h2 class="related__title" id="related-title">Complete sua rotina.</h2>
+        <a class="cart__link" href="index.html#produtos">Ver todos os produtos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+      </div>
+      <div class="related__grid" data-related></div>
+    </section>
+
+    <p class="pdp__notice container">Fórmulas manipuladas são preparadas e dispensadas após avaliação farmacêutica. As informações desta página têm caráter informativo e não substituem a orientação de um profissional habilitado.</p>
+  </main>
+
+  <script src="js/main.js?v=30" defer></script>
+  <script src="js/product.js?v=30" defer></script>
+</body>
+</html>
