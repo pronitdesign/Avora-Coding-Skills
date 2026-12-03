@@ -10,6 +10,10 @@ python3 -m http.server 8010 --directory site
 
 Depois abra http://localhost:8010
 
+## Deploy (Vercel)
+
+O `vercel.json` na raiz publica a pasta `site/` (sem etapa de build). Cada push no `main` gera um novo deploy de produção.
+
 ## Estrutura
 
 ```
