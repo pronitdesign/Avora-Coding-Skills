@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conteúdos Ávora — Conhecimento para cuidar melhor</title>
+  <meta name="description" content="Informação farmacêutica traduzida com clareza para ajudar você a entender fórmulas, ingredientes e diferentes formas de cuidado.">
+  <link rel="preload" href="assets/fonts/Urca-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/StevieSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=48">
+</head>
+<body class="page-blog">
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <script src="js/catalog.js?v=48"></script>
+  <script src="js/posts.js?v=48"></script>
+  <script src="js/layout.js?v=48"></script>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO (coluna de texto + imagem grande com card) ============ -->
+    <section class="bh" aria-roledescription="carrossel" aria-label="Conteúdos em destaque" data-bhero>
+      <div class="bh__side">
+        <nav class="bh__cats" aria-label="Categorias" data-bhero-cats></nav>
+        <div class="bh__text">
+          <p class="bh__eyebrow">Conteúdos Ávora</p>
+          <h1 class="fashion bh__title">Conhecimento para cuidar <em>melhor.</em></h1>
+          <p class="bh__sub">Informação farmacêutica traduzida com clareza para entender fórmulas, ingredientes e formas de cuidado.</p>
+          <div class="bh__btns">
+            <a class="pill-out" href="#artigos">Ver conteúdos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+            <a class="pill-out" href="#contato">Falar com um farmacêutico <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="bh__media">
+        <div class="bh__imgs" data-bhero-imgs aria-hidden="true"></div>
+        <div class="bh__dots" role="tablist" aria-label="Escolher destaque" data-bhero-dots></div>
+        <div class="bh__card" data-bhero-card></div>
+      </div>
+    </section>
+
+    <!-- ============ LISTA DE CONTEÚDOS ============ -->
+    <section class="blist container" id="artigos" aria-labelledby="blist-title">
+      <div class="blist__head">
+        <h2 class="fashion blist__title" id="blist-title">Conteúdos mais <em>recentes</em></h2>
+      </div>
+      <div class="blist__bar">
+        <div class="bchips" role="tablist" aria-label="Categorias" data-chips></div>
+        <form class="bsearch" role="search" data-search onsubmit="return false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <label class="sr-only" for="list-q">Buscar conteúdos</label>
+          <input id="list-q" type="search" placeholder="Busque por tema, ingrediente ou dúvida" autocomplete="off" data-q>
+        </form>
+      </div>
+
+      <div class="bgrid" data-grid></div>
+
+      <div class="bempty" data-empty hidden>
+        <h3>Não encontramos esse conteúdo.</h3>
+        <p>Tente outro termo ou fale com a nossa equipe para encontrar o melhor caminho.</p>
+        <div class="bempty__ctas">
+          <button class="btn btn--primary" type="button" data-clear>Limpar busca e filtros</button>
+          <a class="btn btn--soft" href="#contato">Falar com a Ávora</a>
+        </div>
+      </div>
+
+      <nav class="bpager" aria-label="Paginação" data-pager></nav>
+    </section>
+
+    <!-- ============ PERGUNTAS MAIS BUSCADAS ============ -->
+    <section class="bqs container" aria-labelledby="bqs-title">
+      <h2 class="sec-title" id="bqs-title">Talvez você também queira saber</h2>
+      <div class="bqs__grid" data-questions></div>
+    </section>
+
+    <!-- ============ EXPLORE POR TEMA ============ -->
+    <section class="btopics container" aria-labelledby="btopics-title">
+      <h2 class="sec-title" id="btopics-title">Explore por tema</h2>
+      <div class="btopics__grid" data-topics></div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js?v=48" defer></script>
+  <script src="js/blog.js?v=48" defer></script>
+</body>
+</html>

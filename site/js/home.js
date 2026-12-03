@@ -69,17 +69,71 @@
     });
   }
 
-  /* ---------------- FAQ (acordeão) ---------------- */
-  document.querySelectorAll('[data-faq] .faq__item button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq__item');
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      // um aberto por vez
-      item.parentElement.querySelectorAll('.faq__item').forEach((it) => {
-        it.classList.remove('is-open');
-        it.querySelector('button').setAttribute('aria-expanded', 'false');
-      });
-      if (open) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
-    });
-  });
+})();
+
+/* ---------------- POR DENTRO DA ÁVORA: vídeo controlado pelo scroll ----------------
+   O vídeo virou 144 quadros (assets/img/processo/frames/001..144.jpg).
+   O progresso 0→1 da seção escolhe o quadro desenhado no canvas e a etapa do texto. */
+(() => {
+  const film = document.querySelector('[data-film]');
+  if (!film) return;
+  const FRAMES = 144;
+  const path = (i) => `assets/img/processo/frames/${String(i + 1).padStart(3, '0')}.jpg`;
+  const steps = [...film.querySelectorAll('[data-step]')];
+  const notes = [...film.querySelectorAll('[data-note]')];
+  const canvas = film.querySelector('[data-film-canvas]');
+  const ctx = canvas.getContext('2d');
+  const INTRO = 0.08; // abertura antes da primeira etapa
+  const imgs = new Array(FRAMES);
+  let cur = -1, target = 0, shown = 0, raf = 0, drawn = -1;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // carrega os quadros: primeiro alguns espalhados (para responder rápido), depois o resto
+  let started = false;
+  const load = () => {
+    if (started) return; started = true;
+    const order = [];
+    for (let step = 16; step >= 1; step = Math.floor(step / 2)) for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
+    order.forEach((i) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { imgs[i] = im; if (drawn < 0 || Math.abs(i - frameAt(shown)) < Math.abs(drawn - frameAt(shown))) draw(shown, true); }; im.src = path(i); });
+  };
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(film);
+
+  const size = () => {
+    const r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+    drawn = -1; draw(shown, true);
+  };
+  const frameAt = (p) => Math.round(p * (FRAMES - 1));
+  const nearest = (i) => { for (let k = 0; k < FRAMES; k++) { if (imgs[i - k]) return i - k; if (imgs[i + k]) return i + k; } return -1; };
+  const draw = (p, force) => {
+    const i = nearest(frameAt(p));
+    if (i < 0 || (i === drawn && !force)) return;
+    const im = imgs[i], cw = canvas.width, ch = canvas.height;
+    const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight); // object-fit: cover
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+    drawn = i; film.classList.add('is-ready');
+  };
+  const setStep = (i) => {
+    if (i === cur) return;
+    cur = i;
+    steps.forEach((el, k) => { el.classList.toggle('is-active', k === i); el.classList.toggle('is-past', k < i); });
+    notes.forEach((el, k) => { el.classList.toggle('is-active', k + 1 === i); el.classList.toggle('is-done', k + 1 < i); });
+  };
+  const paint = (p) => {
+    film.style.setProperty('--p', p.toFixed(4));
+    draw(p);
+    setStep(p < INTRO ? 0 : Math.min(steps.length - 1, 1 + Math.floor(((p - INTRO) / (1 - INTRO)) * (steps.length - 1) * 0.9999)));
+  };
+  const progress = () => { const r = film.getBoundingClientRect(); return clamp(-r.top / (r.height - window.innerHeight)); };
+  const loop = () => {
+    shown += (target - shown) * 0.16;
+    if (Math.abs(target - shown) < 0.0004) shown = target;
+    paint(shown);
+    raf = shown !== target ? requestAnimationFrame(loop) : 0;
+  };
+  const onScroll = () => { target = progress(); if (!raf) raf = requestAnimationFrame(loop); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', size);
+  size(); onScroll();
 })();

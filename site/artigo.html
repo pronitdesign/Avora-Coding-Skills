@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conteúdos Ávora</title>
+  <meta name="description" content="Conteúdo educativo revisado pela equipe farmacêutica da Ávora.">
+  <link rel="preload" href="assets/fonts/Urca-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/StevieSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=48">
+</head>
+<body class="page-blog page-article">
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <script src="js/catalog.js?v=48"></script>
+  <script src="js/posts.js?v=48"></script>
+  <script src="js/layout.js?v=48"></script>
+
+  <main id="conteudo" class="art" data-article>
+
+    <!-- Cabeçalho: voltar à esquerda, título e dados à direita -->
+    <header class="art__head container">
+      <a class="art__back" href="blog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11 5 5M10 5H5v5"/></svg>Voltar para Conteúdos</a>
+      <div class="art__headmain">
+        <p class="art__cat" data-cat></p>
+        <h1 class="art__title" data-title></h1>
+        <p class="art__summary" data-summary></p>
+        <dl class="art__meta">
+          <div class="art__meta-author"><img class="art__avatar" data-avatar alt="" width="40" height="40"><dd><span data-author></span><small data-author-role></small></dd></div>
+          <div><dt>Revisado por</dt><dd data-reviewer></dd></div>
+          <div><dt>Atualizado em</dt><dd data-updated></dd></div>
+          <div><dt>Leitura</dt><dd data-read></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="art__cover container">
+      <img data-cover alt="">
+    </figure>
+
+    <!-- Corpo -->
+    <div class="art__layout container">
+      <aside class="art__toc" aria-labelledby="toc-title">
+        <p class="art__toc-title" id="toc-title">Neste conteúdo</p>
+        <ol data-toc></ol>
+      </aside>
+
+      <article class="art__body">
+        <div class="art__quick">
+          <p class="art__quick-label">Resposta rápida</p>
+          <p data-quick></p>
+        </div>
+
+        <div class="art__content" data-content></div>
+
+        <section class="art__faq" id="perguntas-frequentes" aria-labelledby="faq-art-title">
+          <h2 id="faq-art-title">Perguntas frequentes</h2>
+          <div class="faq__list" data-faq></div>
+        </section>
+
+        <section class="art__sources" id="fontes" aria-labelledby="sources-title">
+          <h2 id="sources-title">Fontes e revisão</h2>
+          <ul data-sources></ul>
+          <div class="art__review">
+            <span class="art__review-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <p data-review-text></p>
+          </div>
+        </section>
+
+        <div class="art__tags" data-tags></div>
+
+        <p class="art__notice">Este conteúdo tem caráter educativo e não substitui avaliação, diagnóstico, prescrição ou orientação individual de um profissional habilitado.</p>
+      </article>
+
+      <aside class="art__side">
+        <div class="art__cta">
+          <p class="art__cta-title">Ainda tem dúvidas?</p>
+          <p>Fale com a equipe farmacêutica da Ávora para receber orientação sobre sua receita ou solicitação.</p>
+          <a class="btn btn--primary" href="#contato">Falar com um farmacêutico</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Relacionados -->
+    <section class="art__related container" aria-labelledby="rel-title">
+      <div class="related__head">
+        <h2 class="related__title" id="rel-title">Conteúdos relacionados</h2>
+        <a class="cart__link" href="blog.html">Ver todos os conteúdos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+      </div>
+      <div class="bgrid" data-related></div>
+    </section>
+  </main>
+
+  <script src="js/main.js?v=48" defer></script>
+  <script src="js/article.js?v=48" defer></script>
+</body>
+</html>

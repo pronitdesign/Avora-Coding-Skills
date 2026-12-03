@@ -199,6 +199,19 @@
   AVORA.hideToast = () => toastEl && toastEl.classList.remove('is-on');
   if (toastEl) toastEl.querySelector('[data-toast-open]').addEventListener('click', () => { AVORA.hideToast(); setCart(true); });
 
+  /* ---------------- FAQ comum (inserido pelo layout) ---------------- */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-faq-accordion] .faq__item button');
+    if (!btn) return;
+    const item = btn.closest('.faq__item');
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    item.parentElement.querySelectorAll('.faq__item').forEach((it) => {
+      it.classList.remove('is-open');
+      it.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+    if (open) { item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+
   /* ---------------- NEWSLETTER (footer, inserido depois) ---------------- */
   document.addEventListener('submit', (e) => {
     const form = e.target.closest('[data-newsletter]');

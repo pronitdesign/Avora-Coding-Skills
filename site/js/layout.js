@@ -30,7 +30,7 @@
           </li>
           <li class="nav__item"><a class="nav__link" href="#receita">Manipule sua receita</a></li>
           <li class="nav__item"><a class="nav__link" href="#sobre-nos">Sobre nós</a></li>
-          <li class="nav__item"><a class="nav__link" href="#blog">Nosso Blog</a></li>
+          <li class="nav__item"><a class="nav__link" href="blog.html">Nosso Blog</a></li>
         </ul>
       </nav>
 
@@ -99,7 +99,7 @@ ${drawerCards()}
       </details>
       <a href="#receita">Manipule sua receita</a>
       <a href="#sobre-nos">Sobre nós</a>
-      <a href="#blog">Nosso Blog</a>
+      <a href="blog.html">Nosso Blog</a>
     </nav>
     <div class="drawer__foot">
       <a class="btn btn--primary btn--block" href="#receita">Enviar receita</a>
@@ -187,6 +187,68 @@ ${drawerCards()}
 
   /* ---------- Footer + aviso (toast), inseridos depois do <main> ---------- */
   const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+  const pageEnd = `
+    <!-- ============ FAQ ============ -->
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="faq__content">
+        <h2 class="sec-title sec-title--lg" id="faq-title">Dúvidas, respondidas com clareza.</h2>
+        <div class="faq__list" data-faq-accordion>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como funciona a manipulação de uma receita?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Você envia o documento, a equipe farmacêutica analisa as informações e prepara o orçamento. O preparo começa somente após as validações e a sua aprovação.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como posso enviar minha receita?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Pelo formulário seguro do site ou pelo WhatsApp. Envie o documento completo, legível e sem cortes.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Posso comprar qualquer produto pelo site?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Alguns produtos permitem compra direta. Itens sob prescrição dependem da apresentação e da avaliação da receita.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Quanto tempo leva para ficar pronto?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>O prazo depende da fórmula, da disponibilidade dos insumos e da entrega. A previsão é informada junto ao orçamento.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Como acompanho o pedido?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Acesse Minha conta ou use o link enviado no canal de contato que você escolheu.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Consigo falar com um farmacêutico?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel"><div><p>Sim. Use o canal de atendimento durante o horário de funcionamento informado no site.</p></div></div>
+          </div>
+        </div>
+        <div class="faq__foot">
+          <p>Ainda ficou alguma dúvida? A nossa equipe responde.</p>
+          <a class="btn-pair" href="#contato">
+            <span class="btn btn--primary">Falar com a Ávora</span>
+            <span class="btn-pair__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <figure class="faq__media">
+        <img src="assets/img/mulher-pote.jpg" alt="Mulher sorrindo segurando um pote de cápsulas Ávora junto ao rosto" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ============ LAST CTA ============ -->
+    <section class="lastcta" id="comece" aria-labelledby="lastcta-title">
+      <img class="lastcta__bg" src="assets/img/hero-2.jpg" alt="" loading="lazy">
+      <div class="lastcta__content">
+        <h2 class="lastcta__title" id="lastcta-title">Seu cuidado pode começar agora.</h2>
+        <p class="lastcta__desc">Envie sua receita ou explore os produtos Ávora. A gente acompanha cada etapa.</p>
+        <form class="lastcta__form" data-newsletter>
+          <label class="sr-only" for="cta-email">Seu melhor e-mail</label>
+          <input id="cta-email" type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
+          <button class="btn btn--primary" type="submit">Quero receber</button>
+          <p class="lastcta__note" data-news-note>Receba conteúdos e novidades da Ávora. Você pode cancelar quando quiser.</p>
+        </form>
+        <a class="lastcta__alt" href="#receita">Já tem uma receita? Envie agora <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="lastcta__footer" data-footer-slot></div>
+    </section>
+`;
+
   const footer = `
   <footer class="footer" aria-labelledby="footer-title">
     <div class="footer__card">
@@ -210,7 +272,7 @@ ${drawerCards()}
               <li><a href="#sobre-nos">Sobre nós</a></li>
               <li><a href="#qualidade">Qualidade</a></li>
               <li><a href="#equipe">Equipe farmacêutica</a></li>
-              <li><a href="#blog">Nosso Blog</a></li>
+              <li><a href="blog.html">Nosso Blog</a></li>
             </ul></nav>
           </div>
         </div>
@@ -221,9 +283,9 @@ ${drawerCards()}
 
         <div class="footer__side footer__side--right">
           <ul class="footer__contacts">
-            <li><span></span>[E-mail de contato]</li>
-            <li><span></span><a href="#whatsapp">WhatsApp [número]</a></li>
-            <li><span></span>[Endereço completo]</li>
+            <li><span></span><a href="mailto:ola@avorafarmacia.com.br">ola@avorafarmacia.com.br</a></li>
+            <li><span></span><a href="#whatsapp">WhatsApp (11) 97412-3850</a></li>
+            <li><span></span>Rua Haddock Lobo, 1.248 · Jardins, São Paulo – SP</li>
           </ul>
           <div class="footer__navs">
             <nav aria-label="Ajuda"><h3>Ajuda</h3><ul>
@@ -243,12 +305,16 @@ ${drawerCards()}
       </div>
 
       <div class="footer__legal">
-        <p class="footer__copy">© 2026 Ávora. Todos os direitos reservados.</p>
+        <p class="footer__copy">© 2026 Ávora Farmácia de Manipulação Ltda. · CNPJ 41.736.205/0001-62<span>Responsável técnica: Dra. Beatriz Lemos · CRF-SP 48.217</span></p>
       </div>
     </div>
   </footer>`;
   document.addEventListener('DOMContentLoaded', () => {
-    // na home o footer fica dentro da imagem do Last CTA; nas outras páginas, depois do <main>
+    // final comum a todas as páginas: FAQ + Last CTA (com o footer dentro da imagem)
+    const main = document.querySelector('main');
+    if (main && !document.querySelector('[data-footer-slot]') && !document.body.hasAttribute('data-no-end')) {
+      main.insertAdjacentHTML('beforeend', pageEnd);
+    }
     const slot = document.querySelector('[data-footer-slot]');
     if (slot) slot.insertAdjacentHTML('beforeend', footer);
     else (document.querySelector('main') || document.body.lastElementChild).insertAdjacentHTML('afterend', footer);
